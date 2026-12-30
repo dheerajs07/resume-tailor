@@ -1,0 +1,19 @@
+{
+  "name": "Resume Tailor — AI & FDE",
+  "short_name": "ResumeTailor",
+  "description": "Mobile-first web app to tailor Dheeraj Singh's AI Engineer / Forward Deployed Engineer LaTeX resume to any Job Description.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b1020",
+  "theme_color": "#4f46e5",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
