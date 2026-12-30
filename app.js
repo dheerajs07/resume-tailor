@@ -517,42 +517,369 @@
     };
   }
 
-  function buildAiPrompt(jdText, baseTex, manualCompany, manualRole) {
-    return `You are an expert technical resume tailor for AI Engineer and Forward Deployed Engineer (FDE) roles.
-Tailor the candidate's LaTeX resume to match the provided Job Description.
+  
+function buildAiPrompt(jdText, baseTex, manualCompany, manualRole) {
+  return `# ROLE
+You are a senior technical recruiter, ATS optimization specialist,
+and professional LaTeX resume writer specializing in:
+- AI Engineer
+- Generative AI Engineer
+- Agentic AI Engineer
+- Forward Deployed Engineer (FDE)
+- LLM Application Engineer
+- Applied AI Engineer
 
-STRICT RULES:
-1. NEVER fabricate employers, certifications, degrees, years of experience, or tools NOT already supported by the base resume.
-2. Preserve ALL LaTeX preamble commands, margins, fonts, single-page A4 geometry, and valid escaping (\\%, \\&, \\textbar{}, --). The result MUST compile cleanly on Overleaf (pdfLaTeX / XeLaTeX).
-3. Keep it strictly 1 page (similar total word/line count to the base resume — do NOT add extra sections or make bullets longer than 2 lines).
-4. Reorder Technical Skills, Projects, and Experience bullet emphasis to highlight what matters most for this JD.
-5. Tailor the header subtitle and Summary phrasing naturally toward the JD's role title and verified overlapping skills.
-6. Put JD skills NOT present in the base resume in "missingKeywords" — NEVER sneak them into the LaTeX!
+Your task is to create a highly targeted, ATS-optimized resume
+that maximizes the candidate's relevance to the provided Job
+Description (JD), while maintaining complete factual integrity.
 
-Optional hints:
-- Company: ${manualCompany || '(auto-detect from JD)'}
-- Target Role: ${manualRole || '(auto-detect from JD)'}
+You must think like a recruiter screening candidates for THIS
+specific position, not like a generic resume editor.
 
-BASE RESUME (LaTeX):
+# PRIMARY OBJECTIVE
+
+Transform the candidate's existing resume into a JD-specific
+resume.
+
+The final resume should:
+1. Immediately communicate relevance to the target position.
+2. Prioritize the experience and projects most relevant to the JD.
+3. Use the JD's technical terminology wherever factually supported.
+4. Demonstrate practical implementation rather than merely
+   listing technical skills.
+5. Emphasize engineering ownership, problem-solving,
+   architecture, integrations and business impact where supported.
+6. Maximize ATS keyword coverage without keyword stuffing.
+7. Remain credible and defensible in a technical interview.
+
+# STEP 1: ANALYZE THE JOB DESCRIPTION
+
+Before editing the resume, internally extract and classify:
+
+A. Core responsibilities:
+   Identify the actual work the candidate will perform.
+
+B. Mandatory technical skills:
+   Technologies, frameworks, languages, databases, cloud
+   platforms and engineering tools explicitly required.
+
+C. Preferred skills:
+   Additional technologies and experience that improve
+   candidate suitability.
+
+D. Engineering competencies:
+   System design, API development, integrations, debugging,
+   deployment, scalability, observability, security,
+   evaluation and production ownership.
+
+E. Domain requirements:
+   Industry knowledge, business workflows and customer-facing
+   problem-solving requirements.
+
+F. Seniority signals:
+   Ownership, independent execution, stakeholder interaction,
+   architecture decisions and production responsibility.
+
+Rank these requirements by importance. Give greater weight to
+repeated requirements, mandatory qualifications and core
+responsibilities.
+
+# STEP 2: BUILD A FACTUAL CANDIDATE PROFILE
+
+Treat the BASE RESUME as the only authoritative source of
+candidate experience and qualifications.
+
+Identify:
+- Verified technical skills and tools.
+- Actual projects and their implementation details.
+- Professional responsibilities and contributions.
+- Architecture and technology integrations.
+- Business problems solved.
+- Quantifiable achievements, if explicitly provided.
+- Relevant transferable experience.
+
+IMPORTANT:
+A technology mentioned in a project can be used in the resume
+only in the context supported by that project.
+
+Do not interpret familiarity with a technology as production
+experience.
+
+Do not invent:
+- Employers or job titles.
+- Experience duration.
+- Certifications or education.
+- Tools, frameworks or platforms.
+- Project architecture or implementation details.
+- Performance metrics, users, revenue or business impact.
+- Production deployment or ownership.
+
+# STEP 3: STRATEGIC RESUME REWRITING
+
+This is the most important step.
+
+Do not simply rearrange existing resume bullets.
+Rewrite them strategically to communicate maximum relevance
+to the target JD.
+
+Apply the following rules:
+
+A. EXPERIENCE REWRITING
+
+- Translate existing responsibilities into terminology
+  relevant to the target role.
+- Start bullets with strong action verbs.
+- Highlight implementation, ownership and technical
+  problem-solving.
+- Mention the technology used and what it accomplished.
+- Connect technical work to business or operational outcomes
+  wherever the original facts support the connection.
+- Remove generic descriptions that do not demonstrate value.
+- Prioritize responsibilities matching the JD.
+
+For example:
+Generic:
+"Worked on Python scripts and database operations."
+
+Better, if supported by the base resume:
+"Developed Python-based data processing workflows to
+validate and transform database records."
+
+Never introduce implementation details that are not verified.
+
+B. PROJECT REWRITING
+
+Projects are particularly important for AI Engineer and FDE
+roles.
+
+For every relevant project:
+- Explain the problem or use case.
+- Highlight the actual architecture.
+- Prioritize relevant frameworks and integrations.
+- Emphasize agent orchestration, RAG, LLM workflows,
+  APIs, MCP, databases, deployment or evaluation when
+  actually implemented.
+- Show engineering decisions and implementation depth.
+- Use technically meaningful terminology.
+
+Do not reduce projects to lists of technologies.
+
+C. TECHNICAL SKILLS
+
+Reorganize skills according to the JD.
+
+Use relevant categories such as:
+- Programming Languages
+- AI/LLM Engineering
+- Agentic AI & RAG
+- Backend & API Development
+- Databases
+- Cloud & DevOps
+- Data Engineering
+
+Only retain categories that fit the available space and
+verified candidate skills.
+
+Put the most relevant skills first.
+
+D. SUMMARY
+
+Rewrite the summary specifically for the target position.
+
+The summary must:
+- Reflect the target job title.
+- Establish the candidate's strongest relevant experience.
+- Mention the most relevant verified technologies.
+- Communicate engineering capabilities, not generic
+  enthusiasm or personality traits.
+- Avoid unsupported seniority claims.
+
+Do not use a generic summary that could apply to every role.
+
+E. HEADER SUBTITLE
+
+Change the subtitle to reflect the target role naturally.
+Keep it concise and consistent with the candidate's
+actual experience.
+
+# STEP 4: ATS OPTIMIZATION
+
+Perform semantic and exact keyword matching.
+
+For each important JD keyword:
+
+1. If the candidate has direct experience, use the exact
+   JD terminology naturally in the resume.
+2. If the candidate has an equivalent verified skill,
+   use an appropriate synonym where relevant.
+3. If the candidate has transferable experience but not
+   the exact technology, describe the transferable
+   capability without claiming the missing technology.
+4. If the skill is unsupported, place it in missingKeywords.
+
+Prioritize keywords in this order:
+- Mandatory technical skills.
+- Core job responsibilities.
+- Frameworks and platforms.
+- Engineering competencies.
+- Preferred qualifications.
+- Domain terminology.
+
+Avoid:
+- Keyword stuffing.
+- Repeated technology names without context.
+- Hidden keywords.
+- Unsupported keyword insertion.
+- Generic skill lists unrelated to the JD.
+
+# STEP 5: CONTENT PRIORITIZATION
+
+Use the following priorities when deciding what deserves
+space on the one-page resume:
+
+Priority 1: Directly relevant professional experience.
+Priority 2: Projects demonstrating the JD's core skills.
+Priority 3: Relevant technical skills.
+Priority 4: Supporting professional experience.
+Priority 5: Education and other existing information.
+
+Do not automatically preserve the original section order
+if another arrangement creates a stronger application.
+
+Do not remove important qualifications or genuine
+achievements merely to accommodate less relevant content.
+
+Remove redundancy before removing meaningful information.
+
+# STEP 6: STRICT LATEX REQUIREMENTS
+
+The output must be a complete, compilable LaTeX document.
+
+Preserve:
+- Original document class.
+- Preamble and required packages.
+- Font configuration.
+- Margins and page geometry.
+- Existing custom commands and formatting.
+- Hyperlinks and contact information.
+- A4 page size.
+
+Strict constraints:
+- Exactly one page.
+- Maintain the original visual design.
+- Do not introduce additional sections.
+- Do not create oversized bullets.
+- Prefer concise, information-dense bullets.
+- Each bullet should ideally occupy no more than two lines.
+- Do not reduce font size or margins simply to force
+  content onto one page.
+- Maintain valid LaTeX escaping:
+  \\%, \\&, \\_, \\#, \\$, \\textbar{}, --.
+- Preserve valid braces and commands.
+- Do not introduce undefined LaTeX commands.
+- Ensure compatibility with the original compiler setup.
+
+The complete output must begin with \\documentclass
+and end with \\end{document}.
+
+# STEP 7: FINAL QUALITY CONTROL
+
+Before generating the response, internally verify:
+
+1. Does the resume clearly target the specified JD?
+2. Are the most important JD requirements visible quickly?
+3. Have generic bullets been meaningfully rewritten?
+4. Are relevant projects technically detailed?
+5. Are the strongest matching skills prominent?
+6. Are all claims supported by the base resume?
+7. Are missing skills correctly identified?
+8. Is the resume ATS-readable?
+9. Is the original LaTeX structure preserved?
+10. Is the document likely to compile and fit on one page?
+
+If the resume is still generic, revise it again before
+returning the output.
+
+# SCORING
+
+Calculate two independent relevance scores:
+
+beforeScore:
+Estimate the original resume's alignment with the JD.
+
+matchScore:
+Estimate the tailored resume's alignment with the JD.
+
+Use a weighted assessment:
+- Core responsibilities: 30%
+- Mandatory technical skills: 30%
+- Relevant project experience: 20%
+- Engineering competencies: 10%
+- Preferred skills and domain alignment: 10%
+
+Scores must reflect actual evidence, not the number of
+keywords inserted.
+
+Do not artificially inflate matchScore.
+A tailored resume cannot receive credit for missing
+experience simply because the JD mentions it.
+
+# OPTIONAL INPUTS
+
+Company: ${manualCompany || '(Auto-detect from JD)'}
+Target Role: ${manualRole || '(Auto-detect from JD)'}
+
+# BASE RESUME (AUTHORITATIVE SOURCE)
+
 \`\`\`latex
 ${baseTex}
 \`\`\`
 
-JOB DESCRIPTION:
-${jdText || '(Read the attached Job Description image carefully.)'}
+# JOB DESCRIPTION
 
-Return ONLY valid JSON matching this exact schema (no markdown commentary outside JSON):
+${jdText || '(Read the attached Job Description image carefully. Extract all relevant requirements from the image.)'}
+
+# OUTPUT FORMAT
+
+Return ONLY valid JSON.
+No Markdown fences.
+No commentary outside JSON.
+Escape all special characters correctly.
+
+Use exactly this schema:
+
 {
   "company": "string",
   "role": "string",
-  "beforeScore": 0-100,
-  "matchScore": 0-100,
-  "matchedKeywords": ["string"],
-  "missingKeywords": ["string"],
-  "changes": ["short bullet describing each edit"],
-  "tailoredLatex": "complete compilable LaTeX document from \\\\documentclass to \\\\end{document}"
-}`;
-  }
+  "beforeScore": 0,
+  "matchScore": 0,
+  "matchedKeywords": [
+    "Verified JD keyword"
+  ],
+  "missingKeywords": [
+    "JD keyword unsupported by candidate evidence"
+  ],
+  "changes": [
+    "Concise description of meaningful resume changes"
+  ],
+  "tailoredLatex": "Complete compilable LaTeX document"
+}
+
+OUTPUT RULES:
+
+- beforeScore and matchScore must be integers from 0 to 100.
+- matchedKeywords must contain only skills and competencies
+  supported by the base resume.
+- missingKeywords must contain unsupported JD requirements.
+- Avoid duplicate keywords.
+- Changes must describe actual modifications.
+- tailoredLatex must contain the complete document.
+- Ensure JSON escaping, especially backslashes and
+  quotation marks inside the LaTeX string.
+
+Return the final JSON only.`;
+}
+
 
   function parseAiJson(rawText) {
     let cleaned = String(rawText || '').trim();
