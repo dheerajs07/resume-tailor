@@ -448,7 +448,7 @@
   function tailorHeaderAndSummary(tex, analysis, changes) {
     let out = tex;
     const escapedRole = analysis.role.replace(/&/g, '\\&').replace(/%/g, '\\%');
-    const roleRegex = /\{\\fontsize\{10\}\{11\.2\}\\selectfont\\textbf\{[^}]+\}\}/;
+    const roleRegex = /\{\\fontsize\{10\}\{11\.2\}\\selectfont\\textbf\{(?:[^{}]|\{\})*\}\}/;
 
     // Keep subtitle crisp: show detected role + secondary tag if short
     const newSubtitle =
