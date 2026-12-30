@@ -1,4 +1,4 @@
-const CACHE_NAME = 'resume-tailor-v1';
+const CACHE_NAME = 'resume-tailor-v2';
 const ASSETS = [
   './',
   './index.html',
